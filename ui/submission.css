@@ -1,0 +1,28 @@
+.ls-submit{display:grid;align-content:start;gap:14px;width:100%;min-width:0;padding:clamp(16px,2.2vw,24px);background:#171a1c;border:1px solid #3a4240;border-radius:12px;color:#eef0e8}
+.ls-submit-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid #343a39}
+.ls-submit-head h2{margin:0;color:#f2f4ee;font-size:clamp(18px,2vw,22px);letter-spacing:-.02em}
+.ls-submit-step{flex:none;padding:5px 9px;border:1px solid #59624f;border-radius:999px;color:#cbf292;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.ls-submit-format{margin:0;color:#d8dfd5;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.ls-submit-issues{display:grid;gap:7px;max-height:min(48vh,480px);overflow:auto;overscroll-behavior:contain}
+.ls-submit-item{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:10px 11px;border:1px solid #4f4438;border-radius:8px;background:#211e1b}
+.ls-submit-item p{min-width:0;margin:0;color:#f0d5b4;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.ls-submit-item.ok{border-color:#4d5d47;background:#1d241e}
+.ls-submit-item.ok p{color:#d6e4cd}
+.ls-submit-item button{flex:none;min-height:34px;border:1px solid #72786a;border-radius:7px;background:#282e2a;color:#f2f4ee;font-size:11px}
+.ls-submit-item button:hover{border-color:#cbf292;color:#cbf292}
+.ls-submit-item button:focus-visible,.ls-submit-actions button:focus-visible{outline:3px solid #cbf292;outline-offset:3px}
+.ls-submit-note{margin:0;padding:11px 12px;border-left:2px solid #cbf292;background:#1d2221;color:#c5cec5;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.ls-submit-actions{display:grid;gap:8px;margin-top:2px}
+.ls-submit-actions button{width:100%;min-width:0;min-height:44px;white-space:normal}
+.ls-submit-actions button:first-child{background:#cbf292;border-color:#cbf292;color:#171a1c;font-weight:750}
+.ls-submit-actions button:first-child:hover{background:#d9f8a8}
+.ls-submit-actions button:disabled{cursor:not-allowed;opacity:.48}
+.ls-submit-actions button[hidden]{display:none!important}
+@media(max-width:700px){
+ .ls-submit{width:100%;min-width:0;gap:12px;padding:16px;border-radius:10px}
+ .ls-submit-issues{max-height:none;overflow:visible}
+ .ls-submit-item{align-items:flex-start;flex-direction:column;gap:7px}
+ .ls-submit-item button{align-self:flex-end}
+ .ls-submit-actions{grid-template-columns:1fr}
+ .ls-submit-actions button{min-height:46px}
+}

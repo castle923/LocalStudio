@@ -1,0 +1,25 @@
+html[data-composition] .ocean{background:var(--page)}
+html[data-composition] .ocean canvas{display:block}
+html[data-composition] .ocean::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--page) 0%,color-mix(in srgb,var(--page) 94%,transparent) 32%,transparent 72%),linear-gradient(0deg,var(--page),transparent 46%)}
+html[data-composition] #hero-motion{background:var(--panel);color:var(--link)}
+html[data-composition] .hero{min-height:clamp(390px,55vh,675px);padding-top:clamp(14px,4vh,58px);text-align:left}
+html[data-composition] .hero :is(h1,.intro){margin-inline:0;max-width:min(60%,32em);text-wrap:balance}
+html[data-composition] .hero h1{font-size:clamp(38px,4.4vw,var(--scale));line-height:1.16;letter-spacing:-.045em}
+html[data-composition] .hero h1.long{font-size:clamp(33px,3.2vw,58px)}
+html[data-composition] .hero :is(.actions,.overline){justify-content:flex-start}
+html[data-composition] .hero .actions{max-width:70%}
+html[data-composition] .project{background:var(--panel)}
+html[data-composition][data-layout=display] .hero h1{max-width:67%;font-size:clamp(42px,5.1vw,var(--scale))}
+html[data-composition][data-layout=editorial] .hero h1{font-family:Georgia,"Batang",serif;letter-spacing:-.035em}
+@media screen and (max-width:980px){
+ html[data-composition] .hero :is(h1,.intro),html[data-composition] .hero .actions{max-width:80%}
+ html[data-composition] .hero h1{font-size:clamp(31px,4.4vw,44px)}
+}
+@media screen and (max-width:760px){
+ html[data-composition] .hero{padding:0 0 48px;min-height:clamp(390px,60vh,600px)}
+ html[data-composition] .hero :is(h1,.intro),html[data-composition] .hero .actions,html[data-composition][data-layout=display] .hero h1{max-width:100%}
+ html[data-composition] .hero h1,html[data-composition][data-layout=display] .hero h1{font-size:clamp(32px,8.5vw,48px)}
+ html[data-composition] .ocean::after{background:linear-gradient(180deg,var(--page) 5%,color-mix(in srgb,var(--page) 76%,transparent) 32%,transparent 62%,var(--page)),linear-gradient(90deg,var(--page),transparent 95%)}
+ html[data-composition] .actions :is(a,button){background:var(--panel)}
+ html[data-composition] .actions .primary{background:var(--accent)}
+}

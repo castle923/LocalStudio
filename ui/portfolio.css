@@ -1,0 +1,84 @@
+#dialog:has(.portfolio-dialog){width:min(980px,96vw);max-height:94dvh}
+#dialog:has(.portfolio-dialog) #dialogbody{max-height:calc(94dvh - 78px);padding:15px clamp(12px,2.4vw,24px) 20px}
+.portfolio-dialog{display:grid;grid-template-columns:minmax(250px,.82fr) minmax(0,1.18fr);gap:12px;color:var(--txt)}
+.pf-source,.pf-section,.pf-preview{min-width:0;padding:15px;background:#1d2223;border:1px solid #39403c;border-radius:9px}
+.pf-presentation{grid-column:1/-1}
+.pf-presentation[hidden],.pf-presentation [hidden],.portfolio-dialog button[hidden]{display:none}
+.pf-source h3,.pf-section h3,.pf-preview h3{font-size:14px;margin-bottom:5px;letter-spacing:-.2px}
+.pf-help{color:#b1b9b4;font-size:12px;line-height:1.65;margin:4px 0 10px;word-break:keep-all;overflow-wrap:anywhere}
+.pf-source .primary{width:100%;margin:3px 0 9px}
+.pf-account{display:grid;gap:5px;margin-top:8px}
+.pf-repo{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:9px 0;border-top:1px solid #343a37}
+.pf-repo>div{min-width:0}.pf-repo strong{font-size:11px}.pf-repo .pf-help{margin:3px 0 0;overflow-wrap:anywhere}
+.pf-repo button{flex:none}.pf-page{font-size:11px;color:var(--mut);padding:0 5px}
+.pf-empty{padding:14px 10px;border:1px dashed #505952;border-radius:7px;color:#b1b9b4;font-size:11px;line-height:1.6}
+.pf-warning{margin:8px 0;padding:8px 10px;border-left:2px solid #d6ac67;background:#342f25;color:#f2d8a8;font-size:10px;line-height:1.6}
+.pf-source{grid-row:span 2;align-self:start}
+.pf-works{grid-column:1/-1}
+.pf-design .field{margin:8px 0}
+.pf-ai-theme{margin-top:12px;padding:13px;background:#202725;border:1px solid #506258;border-radius:8px}
+.pf-ai-theme h3{display:flex;align-items:center;gap:7px;font-size:14px;color:#e0f2e6}
+.pf-ai-theme h3::before{content:'✦';color:#91cbb1;font-size:13px}
+.pf-ai-theme>.field{margin:8px 0}
+.pf-ai-theme-controls{display:grid;gap:7px}
+.pf-ai-theme-controls[hidden],.pf-ai-theme[hidden],.pf-ai-theme button[hidden],.pf-ai-theme [hidden]{display:none!important}
+.pf-ai-theme textarea{min-height:76px}
+.pf-ai-progress{width:100%;height:7px;accent-color:#83b89a}
+.pf-ai-status{min-height:1em;margin:3px 0;color:#bdcbc2;font-size:11px;line-height:1.55}
+.pf-theme-review{display:grid;gap:8px;margin-top:8px;padding:11px;background:#191f1d;border:1px solid #526359;border-radius:7px}
+.pf-theme-review h4{margin:0;color:#e3f2e8;font-size:13px}
+.pf-theme-details{display:grid;grid-template-columns:minmax(70px,.4fr) minmax(0,1fr);gap:5px 9px;margin:0;font-size:11px;line-height:1.5}
+.pf-theme-details dt{color:#aab9af}.pf-theme-details dd{margin:0;overflow-wrap:anywhere;color:#e0e9e3}
+.pf-theme-choice{display:flex;align-items:flex-start;gap:8px;padding:8px;background:#222927;border:1px solid #3e4942;border-radius:6px;cursor:pointer}
+.pf-theme-choice input{flex:none;margin:3px 0 0;accent-color:#8bc5a5}
+.pf-theme-proposal{min-width:0}.pf-theme-proposal strong{font-size:11px;color:#cfe4d5}.pf-theme-proposal p{margin:3px 0 0;color:#d8e1da;font-size:11px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.pf-theme-review>.row{display:flex;flex-wrap:wrap;gap:7px}
+.pf-theme-review .primary{border-color:#789b82}
+.pf-design button[hidden]{display:none}
+.pf-swatches{display:flex;align-items:center;gap:7px;min-height:0;margin:5px 0 9px}
+.pf-swatches:empty{display:none}
+.pf-swatch{display:block;width:24px;height:24px;border:1px solid #8b9790;border-radius:4px}
+.pf-korean-draft{margin:7px 0}
+.pf-korean-draft:empty{display:none}
+.pf-section .pair{gap:9px}
+.pf-project{padding:12px;margin-top:9px;border:1px solid #3d4640;border-radius:8px;background:#222827}
+.pf-project-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.pf-project-head strong{font-size:12px;min-width:0;overflow-wrap:anywhere}
+.pf-url{font-size:10px;color:#a8b3ab;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:48%}
+.pf-project .field{margin:5px 0}.pf-project .field>span{font-size:12px}
+.pf-project textarea{min-height:43px}.pf-project .pair{gap:7px}
+.pf-cover-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 0}
+.pf-cover{width:80px;height:54px;object-fit:cover;border:1px solid #515a53;border-radius:5px;background:#151918}
+.pf-project .danger{margin-left:auto}
+.pf-showcase-extra{margin:12px 0;padding:10px 0;border-top:1px solid #46514a}
+.pf-showcase-extra summary{cursor:pointer;font-size:12px;font-weight:700;color:#d3e8dd}
+.pf-showcase-extra h4{font-size:12px;margin:14px 0 4px}
+.pf-featured{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:12px;cursor:pointer}
+.pf-gallery{display:grid;gap:7px}
+.pf-gallery-item{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pf-gallery-item .field{flex:1;min-width:170px}
+.pf-preview{grid-column:1/-1}
+.pf-frame{display:block;width:100%;height:min(54vh,540px);background:#fff;border:1px solid #444;border-radius:5px}
+.pf-preview>button{margin:4px 0 10px}
+.pf-large-preview{width:min(1440px,98vw);height:min(960px,95dvh);max-width:none;max-height:none;padding:12px;background:#171e1d;color:#e7f2ec;border:1px solid #546a60;border-radius:10px}
+.pf-large-preview::backdrop{background:#000b}
+.pf-large-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 12px}
+.pf-large-head h2{font-size:16px;margin:0}
+.pf-large-preview iframe{display:block;width:100%;height:calc(100% - 50px);background:white;border:1px solid #546a60}
+.pf-error{color:#ffc9ba;font-size:11px;line-height:1.6}
+.portfolio-dialog>.row{grid-column:1/-1;justify-content:flex-end;padding:1px 0 4px}
+.portfolio-dialog>.row .primary{min-width:116px}
+@media(max-width:700px){
+ #dialog:has(.portfolio-dialog){width:96vw;max-height:96dvh}
+ #dialog:has(.portfolio-dialog) #dialogbody{max-height:calc(96dvh - 73px)}
+ .portfolio-dialog{grid-template-columns:minmax(0,1fr);gap:8px}
+ .pf-presentation{grid-column:auto}
+ .pf-source{grid-row:auto}
+ .pf-works{grid-column:auto}
+ .pf-preview{grid-column:auto}
+ .pf-frame{height:46vh}
+ .pf-project-head{align-items:flex-start;flex-direction:column;gap:3px}
+ .pf-url{max-width:100%}
+ .portfolio-dialog>.row{position:sticky;bottom:-20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px 0;background:#232829;border-top:1px solid #454c46;z-index:1}
+ .portfolio-dialog>.row button{min-width:0;width:100%}
+}

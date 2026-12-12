@@ -1,0 +1,73 @@
+#home {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: #171a1c;
+  color: #edf1ec;
+  font-family: Inter, "Noto Sans KR Variable", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.home-active #home { display: block; }
+#home .home-page { width: min(1240px, 100%); margin-inline: auto; padding: 0 clamp(20px, 5.2vw, 78px) 48px; }
+#home .home-mast { display: flex; min-height: 72px; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid #343b39; }
+#home .home-wordmark { display: flex; align-items: center; gap: 9px; font-size: 20px; font-weight: 650; letter-spacing: -.035em; }
+#home .home-logo { width: 32px; height: 32px; }
+#home .home-hero { display: grid; min-height: 365px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 5vw, 70px); align-items: center; padding-block: 38px 36px; }
+#home .home-hero-copy { min-width: 0; }
+#home .home-headline { margin: 0; font-size: clamp(33px, 4vw, 48px); font-weight: 700; letter-spacing: -.02em; line-height: 1.19; white-space: pre-line; }
+#home .home-intro { max-width: 27rem; margin: 17px 0 23px; color: #bcc8bd; font-size: 14px; line-height: 1.62; }
+#home .home-commands { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+#home .home-button { min-height: 42px; min-width: 0; padding: 0 12px; gap: 7px; border: 1px solid transparent; font-size: 13px; font-weight: 600; line-height: 1.4; }
+#home .home-button .ic { width: 16px; height: 16px; flex: none; }
+#home .home-button:focus-visible { outline: 2px solid #cbf292; outline-offset: 3px; }
+#home .home-button.home-primary { padding-inline: 14px; border-color: #cbf292; background: #cbf292; color: #203119; }
+#home .home-button.home-primary:hover { border-color: #dcf9bc; background: #dcf9bc; }
+#home .home-button.home-text-button { color: #cbd3ca; }
+#home .home-button.home-text-button:hover { border-color: #3e4841; background: #212724; color: #f3f7ef; }
+#home .home-button.home-outline { border-color: #424e45; background: #262e29; color: #eff3ee; }
+#home .home-button.home-outline:hover { border-color: #849b79; background: #303c33; }
+#home .home-art { min-width: 0; margin: 0; overflow: hidden; border: 1px solid #404d42; border-radius: 10px; background: #202823; }
+#home .home-art svg { display: block; width: 100%; height: auto; }
+#home .home-caption { padding: 7px 14px; border-top: 1px solid #404d42; background: #1d241f; color: #c0cbbd; font-size: 11px; line-height: 1.6; }
+#home .home-content { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 52px); padding-top: 22px; border-top: 1px solid #343b39; }
+#home .home-section { min-width: 0; }
+#home .home-section-head { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+#home .home-section-title { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
+#home .home-section > .home-section-title { display: flex; min-height: 44px; align-items: center; margin-bottom: 9px; }
+#home .home-projects { margin: 0; padding: 0; list-style: none; border: 1px solid #343e37; border-radius: 8px; background: #1e2321; }
+#home .home-project { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; }
+#home .home-project + .home-project { border-top: 1px solid #343e37; }
+#home .home-project-icon { display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid #485548; border-radius: 7px; background: #29342c; color: #bed2b6; }
+#home .home-project-icon .ic { width: 18px; height: 18px; }
+#home .home-project-info { display: grid; min-width: 0; gap: 3px; }
+#home .home-project-name { overflow: hidden; font-size: 14px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+#home .home-project-detail { color: #acb7ad; font-size: 11px; line-height: 1.5; }
+#home .home-project-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 6px; }
+#home .home-project-actions .home-button { min-height: 38px; padding-inline: 8px; font-size: 12px; }
+#home .home-empty { display: flex; min-height: 98px; align-items: center; gap: 12px; padding: 14px; border: 1px solid #343e37; border-radius: 8px; background: #1e2321; }
+#home .home-empty-copy { margin: 0; color: #c3cec3; font-size: 13px; line-height: 1.6; }
+#home .home-choices { display: grid; gap: 7px; }
+#home .home-button.home-choice { display: grid; grid-template-columns: 19px minmax(0, 1fr) 16px; grid-template-rows: auto auto; gap: 3px 11px; align-items: center; min-height: 64px; padding: 8px 13px; border: 1px solid #343e37; border-radius: 8px; background: #1e2321; text-align: left; }
+#home .home-button.home-choice:hover { background: #29332c; border-color: #536653; }
+#home .home-choice .ic:first-child { grid-column: 1; grid-row: 1 / 3; color: #c2d6b9; }
+#home .home-choice .home-button-label { grid-column: 2; grid-row: 1; align-self: end; }
+#home .home-choice-detail { grid-column: 2; grid-row: 2; align-self: start; color: #aebaae; font-size: 11px; font-weight: 400; }
+#home .home-choice .ic:last-child { grid-column: 3; grid-row: 1 / 3; color: #aebaae; }
+@media (max-width: 830px) {
+  #home .home-content { grid-template-columns: minmax(0, 1fr); }
+  #home .home-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #home .home-hero { min-height: 0; }
+}
+@media (max-width: 600px) {
+  #home .home-mast { min-height: 60px; }
+  #home .home-hero { grid-template-columns: minmax(0, 1fr); gap: 19px; padding-block: 25px 24px; }
+  #home .home-headline { font-size: clamp(29px, 8vw, 40px); }
+  #home .home-intro { margin: 12px 0 17px; }
+  #home .home-content { gap: 18px; padding-top: 14px; }
+  #home .home-choices { grid-template-columns: minmax(0, 1fr); }
+  #home .home-project { grid-template-columns: auto minmax(0, 1fr); gap: 8px 11px; }
+  #home .home-project-actions { grid-column: 2; justify-content: flex-start; }
+  #home .home-project-actions .home-button { min-height: 42px; }
+}

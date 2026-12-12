@@ -1,0 +1,70 @@
+body.home-active > :is(.top,.editor,footer){display:none}
+#go-home{padding:0 5px;flex:none}
+#dialogtitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:calc(100vw - 108px)}
+.dialog-head>div{min-width:0}
+#dialog:has(.portfolio-demo){width:min(1440px,96vw);max-height:96dvh}
+#dialog:has(.portfolio-demo) #dialogbody{max-height:calc(96dvh - 76px)}
+.portfolio-demo iframe{display:block;width:100%;height:calc(95dvh - 210px);border:0;margin-bottom:12px}
+.style-list{margin-top:12px}
+.style-line{display:flex;align-items:center;gap:5px;border-top:1px solid var(--line);padding:9px 0}
+.style-line>b{margin-right:auto;word-break:break-word}
+.style-line>i{width:16px;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff48}
+.style-line>button{font-size:12px;flex:none}
+.pfw-form .pf-optional,.pfw-form .pf-showcase-extra{margin:12px 0;padding:10px 0;border-top:1px solid var(--line)}
+.pfw-form summary{cursor:pointer;line-height:1.7;word-break:keep-all}
+.pfw-form .pf-optional summary{color:var(--green);font-size:13px}
+.pfw-form .pf-project-head strong{font-size:15px}
+.pfw-form .pf-project .field{margin:12px 0}
+.pfw-form .pf-source .field input{min-height:42px}
+.pfw-form .pf-source p:empty{display:none}
+.pfw-form .pf-source .pf-error{margin-bottom:10px}
+.pfw-form .pf-help,.pfw-form .pf-error,.pfw-form .pf-ai-status,.pfw-form .pf-ai-theme p{font-size:13px;overflow-wrap:anywhere}
+.pfw-step :is(input,textarea,select){min-width:0;max-width:100%}
+#dialogbody .pfw-step h3{font-size:15px}
+.pfw-preview-pane .pf-preview{padding:0;gap:10px;background:transparent;border:0}
+.pf-device{display:flex;align-items:center;gap:6px}
+.pf-device button[aria-pressed=true]{color:var(--green);background:#34432f;border-color:#799264}
+.pf-enlarge{margin-left:auto}
+.pfw-preview-pane .pf-help{margin:0}
+.pf-viewport{position:relative;min-height:0;flex:1;overflow:hidden;background:#131617;border:1px solid #39413c;border-radius:8px}
+.pf-viewport .pf-frame{position:absolute;top:50%;left:50%;max-width:none;max-height:none;transform-origin:center;border:0;border-radius:0}
+.pf-save-state{color:var(--mut);font-size:12px}
+.pfw-footer [hidden],.pfw-form [hidden]{display:none!important}
+.pfw-heading:focus{outline:none}
+.pfw-step button,.pfw-footer button{min-height:38px}
+.pfw-form .pf-project>button{color:var(--green)}
+#dialog:has(.pf-workspace) #dismiss{min-width:44px;min-height:40px}
+#dialog:has(.pf-workspace) #dismiss svg{display:none}
+@media(max-width:600px){
+ .pf-save-state{display:none}
+ .pfw-step .pair{grid-template-columns:minmax(0,1fr)}
+ .pfw-form .pf-project{padding:10px}
+ .pfw-form .pf-section,.pfw-form .pf-source{padding:12px}
+ .style-line>i{display:none}
+ .pfw-steps .pfw-step-button{flex:1;justify-content:center;min-width:38px}
+ .pfw-steps .pfw-step-button[aria-current=step]{flex:3;white-space:nowrap}
+ .pfw-step-button:not([aria-current=step]) .pfw-step-label{display:none}
+ .pfw-preview-head button,.pf-device button{font-size:12px}
+ #dialog:has(.pf-workspace) #dialogtitle{font-size:16px}
+ .pfw-heading{font-size:20px}
+}
+
+.pfw-footer .pfw-next:hover:not(:disabled),.ls-submit-actions button:first-child:hover:not(:disabled){background:#defaaa;color:#18241a}
+.pfw-profile{margin:0 0 14px}
+.pf-jumps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.pf-jumps button{border:1px solid #506258;color:#cbf292}
+.pf-writing-model{margin-bottom:14px}
+.pf-writing-model .field{margin:0}
+.pfw-form .pf-source h3{margin-top:10px}
+#dialog:has(.pf-workspace) #toast{bottom:78px}
+#dialog:has(.pf-workspace) #dismiss{width:auto;padding:0 12px;border:1px solid var(--line)}
+#dialog:has(.pf-workspace) .pf-home-label{display:block}
+.pf-home-label{display:none}
+.pfw-form .pf-project .pf-optional,.pfw-form .pf-project .pf-showcase-extra{font-size:13px}
+
+.pf-exports{min-width:0;border-top:1px solid var(--line);padding-top:12px}
+.pf-exports summary{font-size:13px;font-weight:600}
+.pf-exports .outlink{display:block;margin:8px 0;white-space:normal;overflow-wrap:anywhere}
+.pf-ready-link{display:block;padding:12px;margin:8px 0;border-radius:7px;background:#cbf292;color:#1c2919;text-align:center;font-weight:700}
+#go-home::after{content:'홈';color:var(--mut);font-size:12px}
+@media(max-width:620px){#go-home::after{display:none}}

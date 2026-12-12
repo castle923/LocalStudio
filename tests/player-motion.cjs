@@ -1,0 +1,75 @@
+'use strict'
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const os = require('node:os')
+const {pathToFileURL} = require('node:url')
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(),'localstudio-player-test-'))
+process.env.LOCALSTUDIO_DATA = tmp
+const {dep,studio} = require('../core/paths.cjs')
+const P = require('../core/project.cjs')
+const {reactExport} = require('../catalog/web.cjs')
+const server = require('../server.cjs')
+async function run(){
+  let browser
+  const esbuild = dep('esbuild')
+  try {
+    const u = await server.start()
+    const demo = P.load(P.list()[0].id)
+    const old = structuredClone(demo)
+    for(const s of old.scenes) delete s.mediaMotion
+    assert.ok(P.normalize(old).scenes.every(s=>s.mediaMotion==='orbit'))
+    old.scenes[0].mediaMotion='none'
+    assert.equal(P.normalize(old).scenes[0].mediaMotion,'none')
+    old.name='다른 프로젝트'
+    assert.equal(P.normalize(old).scenes[1].mediaMotion,undefined)
+    const source='<style>@media(prefers-reduced-motion:no-preference){h1{animation:move 3s linear both}}@keyframes move{to{transform:translateX(200px)}}</style><h1>첫째<br>둘째</h1>'
+    const art=P.scene({artSource:source,title:'움직이는 제목',duration:3,webMotion:'original'})
+    const jsx=await reactExport({...demo,width:640,height:360,scenes:[art]}, {})
+    const entry=jsx+"\nimport {createRoot} from 'react-dom/client';createRoot(document.getElementById('app')).render(<LocalStudioComposition/>);"
+    await esbuild.build({stdin:{contents:entry,loader:'jsx',resolveDir:path.join(studio,'openmotion')},bundle:true,logLevel:'silent',outfile:path.join(tmp,'react.js')})
+    fs.writeFileSync(path.join(tmp,'react.html'),'<main id="app"></main><script src="react.js"></script>')
+    browser=await dep('puppeteer-core').launch({executablePath:path.join(process.env.ProgramFiles,'Google','Chrome','Application','chrome.exe'),headless:true,args:['--disable-background-networking','--disable-sync']})
+    const page=await browser.newPage()
+    await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}])
+    const failures=[]
+    page.on('pageerror',e=>failures.push(e.message))
+    await page.goto(pathToFileURL(path.join(tmp,'react.html')).href)
+    await page.waitForFunction(()=>document.querySelector('iframe')?.contentDocument?.querySelector('h1'))
+    const read=()=>page.$eval('iframe',el=>({same:el.dataset.probe,br:el.contentDocument.querySelectorAll('br').length,transform:el.contentWindow.getComputedStyle(el.contentDocument.querySelector('h1')).transform}))
+    await page.$eval('iframe',el=>el.dataset.probe='stable')
+    const initial=await read()
+    assert.equal(initial.br,1)
+    await page.click('button')
+    await page.waitForFunction(()=>+document.querySelector('input').value>.6)
+    await page.click('button')
+    const moved=await read()
+    assert.equal(moved.same,'stable')
+    assert.notEqual(moved.transform,initial.transform)
+    const paused=await page.$eval('input',e=>e.value)
+    await new Promise(resolve=>setTimeout(resolve,180))
+    assert.equal(await page.$eval('input',e=>e.value),paused)
+    await page.goto(u+'/')
+    await page.waitForSelector('#home [data-mode=video]');await page.click('#home [data-mode=video]')
+    await page.waitForSelector('#preview img')
+    await page.click('#scenes .clip')
+    await page.click('#play')
+    assert.ok(await page.$eval('#playhead',e=>+e.value)<.8,'장면 선택 후 시작점에서 재생')
+    await page.waitForFunction(()=>+document.querySelector('#playhead').value>1)
+    const before=await page.$eval('#preview img',el=>el.style.transform)
+    await page.waitForFunction(()=>+document.querySelector('#playhead').value>1.5)
+    assert.notEqual(await page.$eval('#preview img',el=>el.style.transform),before)
+    await page.click('#play')
+    await page.click('[data-panel="project"]')
+    await page.evaluate(()=>[...document.querySelectorAll('button')].find(el=>el.textContent.includes('모션 그래픽 예제 재생')).click())
+    await page.waitForFunction(()=>document.querySelector('#projectname').textContent==='움직이는 웹 · 모션 그래픽'&&+document.querySelector('#playhead').value>.3)
+    assert.deepEqual(failures,[])
+    console.log('PASS React playback/pause and stable iframe, CSS reduced setting, single line break, old sample migration, opt out, editor playback from start, one-click demo.')
+  }finally{
+    if(browser)await browser.close()
+    await esbuild.stop()
+    await server.close()
+    if(path.dirname(tmp)===os.tmpdir()&&path.basename(tmp).startsWith('localstudio-player-test-'))fs.rmSync(tmp,{recursive:true,force:true})
+  }
+}
+run().catch(e=>{console.error(e.message);process.exitCode=1})

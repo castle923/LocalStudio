@@ -1,0 +1,7 @@
+.portfolio-samples{width:min(1000px,94vw);max-height:92dvh;padding:1.1rem;color:var(--txt,#ebeee9);background:#202425;border:1px solid #56605b;border-radius:10px;overflow:auto}
+.portfolio-samples::backdrop{background:rgb(0 0 0 / .6)}
+.portfolio-samples header{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.75rem}
+.portfolio-samples h2{font-size:1.1rem;margin:0}
+.portfolio-samples .field{max-width:24rem}
+.portfolio-samples iframe{display:block;width:100%;height:min(64dvh,660px);border:1px solid #636b65;background:white}
+.portfolio-samples [hidden]{display:none}

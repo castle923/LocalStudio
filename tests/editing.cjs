@@ -1,0 +1,16 @@
+'use strict'
+const fs=require('fs'),path=require('path'),assert=require('assert/strict'),base=path.join(process.env.LOCALAPPDATA,'LocalStudio','public-checks');fs.mkdirSync(base,{recursive:true});const tmp=fs.mkdtempSync(path.join(base,'edits-'));process.env.LOCALSTUDIO_DATA=tmp
+const {dep,dir}=require('../core/paths.cjs'),P=require('../core/project.cjs'),server=require('../server.cjs'),I=require('../core/import.cjs')
+async function main(){let browser;const result=[]
+ try{
+ const u=await server.start();const api=async(n,v)=>{const r=await fetch(u+'/api/'+n,{method:'POST',headers:{origin:new URL(u).origin,'x-localstudio':'1','content-type':'application/json'},body:JSON.stringify(v)}),j=await r.json();assert.ok(r.ok,j.error);return j}
+ let p=P.load(P.list()[0].id),a=p.assets[0],pal=await api('palette',{id:p.id,file:a.file});assert.ok(pal.every(k=>/^#[0-9a-f]{6}$/.test(k)));result.push('로컬 파일에서 색 추출')
+ const edited=await api('photo',{id:p.id,rev:p.rev,file:a.file,options:{left:10,top:10,right:30,bottom:10,rotate:90,mirror:true,saturation:0.5}});const m=await dep('sharp')(path.join(dir(p.id),'assets',edited.asset.file)).metadata();assert.equal(m.width,800);assert.equal(m.height,600);p=edited.project;assert.ok(p.assets.find(x=>x.file===a.file));result.push('비파괴 자르기·회전·색보정')
+ let s=p.scenes[0];s.grade={brightness:.9,contrast:1.1,saturation:1.2};s.brandLogo=a.file;s.layers=[{kind:'rect',x:1,y:5,w:20,h:10,color:'#ff0000',opacity:1,start:0,duration:2},{kind:'text',text:'첫 레이어',color:'#ffffff',size:8,x:8,y:20,w:40,h:20,start:0,duration:2}]
+ p=await api('save',{project:p,checkpoint:true});browser=await dep('puppeteer-core').launch({executablePath:path.join(process.env.ProgramFiles,'Google','Chrome','Application','chrome.exe'),headless:true,args:['--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']})
+ const pg=await browser.newPage();await pg.goto(u+'/render.html?id='+p.id);await pg.evaluate(p=>window.drawFrame(p,1),p);assert.equal(await pg.$$eval('.ls-extra-layer',e=>e.length),2);assert.equal(await pg.$$eval('.ls-brand-logo',e=>e.length),1);await pg.evaluate(p=>window.drawFrame(p,3),p);assert.equal(await pg.$$eval('.ls-extra-layer',e=>e.length),0);result.push('시간별 레이어·로고 렌더')
+ const video=path.join(__dirname,'..','examples','궤도의 발견.mp4'),media=I.addBuffer(p,fs.readFileSync(video),'참고.mp4');p=P.save(p);const j=await api('reference',{id:p.id,file:media.file});let st;do{await new Promise(r=>setTimeout(r,100));st=await(await fetch(u+'/api/job?id='+j.id)).json()}while(st.status==='running');assert.equal(st.status,'done',st.message);assert.ok(st.result.scenes.length>=2);assert.equal(st.result.scenes[0].media,media.file);result.push('30초 참고 영상에서 실제 컷 추출 · '+st.result.scenes.length+'개')
+ const versions=P.revisions(p.id);const restore=await api('restore',{id:p.id,version:versions.at(-1)});assert.ok(restore.rev!==p.rev);result.push('이전 버전 복구와 현 버전 보존')
+ console.log(result.join('\n'))
+ }finally{if(browser)await browser.close();await server.close();fs.writeFileSync(path.join(__dirname,'..','evidence','edit-test.json'),JSON.stringify({result},null,2));if(path.dirname(tmp)===base&&path.basename(tmp).startsWith('edits-'))fs.rmSync(tmp,{recursive:true,force:true})}}
+main().catch(e=>{console.error(e.message);process.exitCode=1})
